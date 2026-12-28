@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="hcr-title hcr-desc">
+  <title id="hcr-title">Handwritten Character &amp; Word Recognition</title>
+  <desc id="hcr-desc">Archival ink-on-slate banner illustrating calligraphic handwriting recognition via EMNIST CharNet CNN and IAM CRNN with Bidirectional LSTM and CTC decoding.</desc>
+
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="1278" height="358" rx="20"/>
+    </clipPath>
+
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080b14"/>
+      <stop offset="55%" stop-color="#0e1322"/>
+      <stop offset="100%" stop-color="#13182b"/>
+    </linearGradient>
+
+    <linearGradient id="borderSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5c26b" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#64748b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <linearGradient id="inkAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f8d288"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+
+    <linearGradient id="inkStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="55%" stop-color="#f5c26b"/>
+      <stop offset="100%" stop-color="#a5b4fc"/>
+    </linearGradient>
+
+    <radialGradient id="glowGold" cx="0.78" cy="0.22" r="0.5">
+      <stop offset="0%" stop-color="#f5c26b" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#f5c26b" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowIndigo" cx="0.16" cy="0.82" r="0.55">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="archivalDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="0.85" fill="#475569" fill-opacity="0.32"/>
+    </pattern>
+
+    <filter id="inkGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: 'Cascadia Code', Consolas, 'SFMono-Regular', Menlo, monospace; }
+
+    @keyframes traceInk {
+      0% { stroke-dashoffset: 0; }
+      45% { stroke-dashoffset: -140; }
+      50% { stroke-dashoffset: 140; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes mapPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    @keyframes nodeHighlight {
+      0%, 100% { stroke-opacity: 0.35; fill-opacity: 0.7; }
+      50% { stroke-opacity: 0.95; fill-opacity: 1; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .ink-tracer {
+      stroke-dasharray: 260 640;
+      animation: traceInk 5.8s ease-in-out infinite;
+    }
+    .fm-1 { animation: mapPulse 3.2s ease-in-out infinite; }
+    .fm-2 { animation: mapPulse 3.2s ease-in-out -0.8s infinite; }
+    .fm-3 { animation: mapPulse 3.2s ease-in-out -1.6s infinite; }
+    .fm-4 { animation: mapPulse 3.2s ease-in-out -2.4s infinite; }
+    .ctc-a { animation: nodeHighlight 3.6s ease-in-out infinite; }
+    .ctc-b { animation: nodeHighlight 3.6s ease-in-out -1.2s infinite; }
+    .ctc-c { animation: nodeHighlight 3.6s ease-in-out -2.4s infinite; }
+    .live-dot { animation: pulseDot 2.2s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1280" height="360" fill="url(#bg)"/>
+    <rect x="0" y="0" width="1280" height="360" fill="url(#archivalDots)"/>
+    <rect x="0" y="0" width="1280" height="360" fill="url(#glowGold)"/>
+    <rect x="0" y="0" width="1280" height="360" fill="url(#glowIndigo)"/>
+
+    <!-- LEFT CONTENT ZONE (x: 56 .. 648) -->
+    <!-- Eyebrow Pill -->
+    <g transform="translate(56, 42)">
+      <rect x="0" y="0" width="332" height="28" rx="14" fill="#13192e" stroke="#f5c26b" stroke-opacity="0.38" stroke-width="1"/>
+      <circle cx="16" cy="14" r="4" fill="#f5c26b" class="live-dot"/>
+      <text x="29" y="18" class="mono" font-size="11" font-weight="600" fill="#fde68a" letter-spacing="1.4">DUAL DEEP LEARNING OCR · EMNIST &amp; IAM</text>
+    </g>
+
+    <!-- Display Title (2 clean lines) -->
+    <text x="56" y="128" class="sans" font-size="42" font-weight="800" letter-spacing="-1" fill="#f8fafc">Handwritten Character</text>
+    <text x="56" y="176" class="sans" font-size="42" font-weight="800" letter-spacing="-1" fill="#f8fafc">&amp; <tspan fill="url(#inkAccent)">Word Recognition</tspan></text>
+
+    <!-- Subtitle (2 crisp lines) -->
+    <text x="58" y="214" class="sans" font-size="14.5" fill="#a2b0c9">Custom CharNet CNN for 47-class character classification paired</text>
+    <text x="58" y="236" class="sans" font-size="14.5" fill="#a2b0c9">with an IAM CRNN + Bidirectional LSTM + CTC word recognizer.</text>
+
+    <!-- Bottom Stat Pills (56 .. 634) -->
+    <g transform="translate(56, 268)">
+      <!-- Pill 1 -->
+      <rect x="0" y="0" width="184" height="52" rx="11" fill="#101627" stroke="#242e49" stroke-width="1"/>
+      <rect x="0" y="0" width="3.5" height="52" rx="1.75" fill="#f5c26b"/>
+      <text x="16" y="23" class="mono" font-size="14" font-weight="700" fill="#f8fafc">90.32% ACC</text>
+      <text x="16" y="40" class="sans" font-size="11.5" fill="#94a3b8">EMNIST · 47 Classes</text>
+
+      <!-- Pill 2 -->
+      <rect x="198" y="0" width="186" height="52" rx="11" fill="#101627" stroke="#242e49" stroke-width="1"/>
+      <rect x="198" y="0" width="3.5" height="52" rx="1.75" fill="#818cf8"/>
+      <text x="214" y="23" class="mono" font-size="14" font-weight="700" fill="#f8fafc">72.3% EXACT</text>
+      <text x="214" y="40" class="sans" font-size="11.5" fill="#94a3b8">11.0% CER · IAM 1k</text>
+
+      <!-- Pill 3 -->
+      <rect x="398" y="0" width="180" height="52" rx="11" fill="#101627" stroke="#242e49" stroke-width="1"/>
+      <rect x="398" y="0" width="3.5" height="52" rx="1.75" fill="#a5b4fc"/>
+      <text x="414" y="23" class="mono" font-size="14" font-weight="700" fill="#f8fafc">CRNN + CTC</text>
+      <text x="414" y="40" class="sans" font-size="11.5" fill="#94a3b8">Live Streamlit App</text>
+    </g>
+
+    <!-- RIGHT ARCHIVAL CALLIGRAPHY + CRNN DECODING PANEL (x: 696 .. 1230, y: 32 .. 328) -->
+    <g>
+      <rect x="696" y="32" width="534" height="296" rx="16" fill="#0d1221" fill-opacity="0.92" stroke="#2d3654" stroke-width="1"/>
+
+      <!-- Panel Top Bar -->
+      <line x1="696" y1="60" x2="1230" y2="60" stroke="#1e2640" stroke-width="1"/>
+      <circle cx="716" cy="46" r="4" fill="#f5c26b"/>
+      <circle cx="730" cy="46" r="4" fill="#818cf8"/>
+      <text x="746" y="50" class="mono" font-size="10.5" font-weight="600" fill="#94a3b8" letter-spacing="1">STROKE INPUT → CNN FEATURE MAPS → CTC DECODE</text>
+
+      <!-- STAGE 1: Archival Ruled Ink Strip with Calligraphic Bezier Cursive Word -->
+      <rect x="718" y="72" width="490" height="86" rx="10" fill="#090d18" stroke="#262f4b" stroke-width="1"/>
+      <!-- Archival ruling lines -->
+      <line x1="726" y1="108" x2="1200" y2="108" stroke="#334155" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="726" y1="144" x2="1200" y2="144" stroke="#f5c26b" stroke-opacity="0.22" stroke-width="1"/>
+      <text x="730" y="88" class="mono" font-size="9.5" fill="#94a3b8">INK CANVAS · 128 × 32 × 1</text>
+
+      <!-- Persistent Base Calligraphic Bezier Script (shifted down for crisp headroom) -->
+      <path d="M768 138 C778 118, 796 100, 804 107 C812 114, 782 142, 804 144 C824 146, 834 118, 850 118 C862 118, 848 144, 864 144 C878 144, 888 120, 902 120 C914 120, 906 144, 922 144 C938 144, 950 104, 962 100 C970 98, 948 144, 968 144 C984 144, 996 118, 1012 118 C1026 118, 1016 144, 1034 144 C1050 144, 1066 114, 1082 116 C1094 118, 1082 144, 1102 144 C1122 144, 1142 126, 1164 130"
+            fill="none" stroke="#f5c26b" stroke-opacity="0.38" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Animated Luminous Calligraphic Ink Sweep -->
+      <path d="M768 138 C778 118, 796 100, 804 107 C812 114, 782 142, 804 144 C824 146, 834 118, 850 118 C862 118, 848 144, 864 144 C878 144, 888 120, 902 120 C914 120, 906 144, 922 144 C938 144, 950 104, 962 100 C970 98, 948 144, 968 144 C984 144, 996 118, 1012 118 C1026 118, 1016 144, 1034 144 C1050 144, 1066 114, 1082 116 C1094 118, 1082 144, 1102 144 C1122 144, 1142 126, 1164 130"
+            fill="none" stroke="url(#inkStroke)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" class="ink-tracer" filter="url(#inkGlow)"/>
+
+      <!-- Pen Accent Flourish Crossbar -->
+      <path d="M944 116 C956 112, 974 111, 988 114" fill="none" stroke="#fde68a" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- STAGE 2: CNN Feature-Map Tiles (718..1208, 170..238) -->
+      <g transform="translate(718, 170)">
+        <!-- Tile 1: Conv Block 1 -->
+        <rect x="0" y="0" width="108" height="66" rx="9" fill="#0b1020" stroke="#313c5e" stroke-width="1"/>
+        <text x="10" y="16" class="mono" font-size="9" fill="#94a3b8">CONV 64</text>
+        <g class="fm-1">
+          <rect x="10" y="24" width="14" height="14" rx="2.5" fill="#818cf8" fill-opacity="0.75"/>
+          <rect x="28" y="24" width="14" height="14" rx="2.5" fill="#f5c26b" fill-opacity="0.8"/>
+          <rect x="46" y="24" width="14" height="14" rx="2.5" fill="#4f46e5" fill-opacity="0.45"/>
+          <rect x="64" y="24" width="14" height="14" rx="2.5" fill="#818cf8" fill-opacity="0.6"/>
+          <rect x="82" y="24" width="14" height="14" rx="2.5" fill="#fde68a" fill-opacity="0.75"/>
+          <rect x="10" y="42" width="14" height="14" rx="2.5" fill="#4f46e5" fill-opacity="0.35"/>
+          <rect x="28" y="42" width="14" height="14" rx="2.5" fill="#818cf8" fill-opacity="0.85"/>
+          <rect x="46" y="42" width="14" height="14" rx="2.5" fill="#f5c26b" fill-opacity="0.7"/>
+          <rect x="64" y="42" width="14" height="14" rx="2.5" fill="#4f46e5" fill-opacity="0.5"/>
+          <rect x="82" y="42" width="14" height="14" rx="2.5" fill="#818cf8" fill-opacity="0.65"/>
+        </g>
+
+        <!-- Connector 1 -->
+        <path d="M112 33 L123 33 M119 29 L123 33 L119 37" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+
+        <!-- Tile 2: Conv Block 2 -->
+        <rect x="128" y="0" width="108" height="66" rx="9" fill="#0b1020" stroke="#313c5e" stroke-width="1"/>
+        <text x="138" y="16" class="mono" font-size="9" fill="#94a3b8">CONV 128</text>
+        <g class="fm-2">
+          <rect x="138" y="24" width="14" height="14" rx="2.5" fill="#f5c26b" fill-opacity="0.85"/>
+          <rect x="156" y="24" width="14" height="14" rx="2.5" fill="#6366f1" fill-opacity="0.5"/>
+          <rect x="174" y="24" width="14" height="14" rx="2.5" fill="#a5b4fc" fill-opacity="0.8"/>
+          <rect x="192" y="24" width="14" height="14" rx="2.5" fill="#f5c26b" fill-opacity="0.65"/>
+          <rect x="210" y="24" width="14" height="14" rx="2.5" fill="#4f46e5" fill-opacity="0.4"/>
+          <rect x="138" y="42" width="14" height="14" rx="2.5" fill="#818cf8" fill-opacity="0.65"/>
+          <rect x="156" y="42" width="14" height="14" rx="2.5" fill="#fde68a" fill-opacity="0.9"/>
+          <rect x="174" y="42" width="14" height="14" rx="2.5" fill="#6366f1" fill-opacity="0.45"/>
+          <rect x="192" y="42" width="14" height="14" rx="2.5" fill="#818cf8" fill-opacity="0.8"/>
+          <rect x="210" y="42" width="14" height="14" rx="2.5" fill="#f5c26b" fill-opacity="0.75"/>
+        </g>
+
+        <!-- Connector 2 -->
+        <path d="M240 33 L251 33 M247 29 L251 33 L247 37" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+
+        <!-- Tile 3: BiLSTM Sequence Layer -->
+        <rect x="256" y="0" width="108" height="66" rx="9" fill="#0b1020" stroke="#4f46e5" stroke-opacity="0.6" stroke-width="1"/>
+        <text x="266" y="16" class="mono" font-size="9" fill="#a5b4fc">BiLSTM × 2</text>
+        <g class="fm-3">
+          <line x1="270" y1="34" x2="350" y2="34" stroke="#818cf8" stroke-width="1.6"/>
+          <line x1="270" y1="50" x2="350" y2="50" stroke="#f5c26b" stroke-width="1.6"/>
+          <circle cx="276" cy="34" r="4" fill="#818cf8"/>
+          <circle cx="300" cy="34" r="4" fill="#a5b4fc"/>
+          <circle cx="324" cy="34" r="4" fill="#818cf8"/>
+          <circle cx="348" cy="34" r="4" fill="#c7d2fe"/>
+          <circle cx="276" cy="50" r="4" fill="#f5c26b"/>
+          <circle cx="300" cy="50" r="4" fill="#fde68a"/>
+          <circle cx="324" cy="50" r="4" fill="#f5c26b"/>
+          <circle cx="348" cy="50" r="4" fill="#fbbf24"/>
+        </g>
+
+        <!-- Connector 3 -->
+        <path d="M368 33 L379 33 M375 29 L379 33 L375 37" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+
+        <!-- Tile 4: 80-Class Logits -->
+        <rect x="384" y="0" width="106" height="66" rx="9" fill="#0b1020" stroke="#f5c26b" stroke-opacity="0.45" stroke-width="1"/>
+        <text x="394" y="16" class="mono" font-size="9" fill="#fde68a">T=32 · 80 CLS</text>
+        <g class="fm-4">
+          <rect x="396" y="27" width="82" height="5" rx="2.5" fill="#1e293b"/>
+          <rect x="396" y="27" width="68" height="5" rx="2.5" fill="#f5c26b"/>
+          <rect x="396" y="38" width="82" height="5" rx="2.5" fill="#1e293b"/>
+          <rect x="396" y="38" width="52" height="5" rx="2.5" fill="#818cf8"/>
+          <rect x="396" y="49" width="82" height="5" rx="2.5" fill="#1e293b"/>
+          <rect x="396" y="49" width="38" height="5" rx="2.5" fill="#6366f1"/>
+        </g>
+      </g>
+
+      <!-- STAGE 3: CTC Greedy Decoding Sequence Nodes (718..1208, 250..312) -->
+      <rect x="718" y="250" width="490" height="62" rx="10" fill="#090d18" stroke="#262f4b" stroke-width="1"/>
+      <text x="730" y="266" class="mono" font-size="9.5" fill="#7c8aa5">GREEDY CTC COLLAPSE (BLANK ε REMOVAL)</text>
+
+      <!-- Token Nodes -->
+      <g class="mono" font-size="13" font-weight="700" text-anchor="middle">
+        <rect x="730" y="274" width="34" height="28" rx="6" fill="#172038" stroke="#f5c26b" stroke-width="1.1" class="ctc-a"/>
+        <text x="747" y="293" fill="#fde68a">w</text>
+
+        <rect x="772" y="274" width="34" height="28" rx="6" fill="#111626" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
+        <text x="789" y="293" fill="#64748b">ε</text>
+
+        <rect x="814" y="274" width="34" height="28" rx="6" fill="#172038" stroke="#818cf8" stroke-width="1.1" class="ctc-b"/>
+        <text x="831" y="293" fill="#c7d2fe">o</text>
+
+        <rect x="856" y="274" width="34" height="28" rx="6" fill="#172038" stroke="#f5c26b" stroke-width="1.1" class="ctc-c"/>
+        <text x="873" y="293" fill="#fde68a">r</text>
+
+        <rect x="898" y="274" width="34" height="28" rx="6" fill="#111626" stroke="#475569" stroke-width="1" stroke-dasharray="2 2"/>
+        <text x="915" y="293" fill="#64748b">r</text>
+
+        <rect x="940" y="274" width="34" height="28" rx="6" fill="#172038" stroke="#818cf8" stroke-width="1.1" class="ctc-a"/>
+        <text x="957" y="293" fill="#c7d2fe">d</text>
+
+        <rect x="982" y="274" width="34" height="28" rx="6" fill="#111626" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
+        <text x="999" y="293" fill="#64748b">ε</text>
+
+        <!-- Arrow to final decoded output -->
+        <path d="M1026 288 L1052 288 M1046 283 L1052 288 L1046 293" fill="none" stroke="#f5c26b" stroke-width="1.8" stroke-linecap="round"/>
+
+        <!-- Final Decoded Word Pill -->
+        <rect x="1062" y="272" width="134" height="32" rx="8" fill="#1b1f38" stroke="#f5c26b" stroke-width="1.3"/>
+        <text x="1129" y="293" fill="#fef3c7" font-size="14">"word"</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="1" y="1" width="1278" height="358" rx="20" fill="none" stroke="url(#borderSheen)" stroke-width="1.35"/>
+</svg>
