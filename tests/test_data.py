@@ -1,8 +1,12 @@
+import os
+
 import numpy as np
 import pytest
+from src.config import RAW_DATA_DIR
 from src.data_loader import load_emnist_data, get_class_mapping
 from src.preprocessing import preprocess_images, preprocess_labels
 
+@pytest.mark.skipif(not os.path.exists(os.path.join(RAW_DATA_DIR, "EMNIST")), reason="EMNIST is not downloaded")
 def test_data_loading():
     (X_train, y_train), (X_test, y_test) = load_emnist_data('balanced')
     assert X_train.shape == (112800, 28, 28)

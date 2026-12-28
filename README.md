@@ -5,55 +5,55 @@ This project is an end-to-end Machine Learning pipeline and web application for 
 
 ## Key Features
 
-### Single Character Recognition
-- Draw a single character on a dedicated canvas or upload an existing grayscale image.
-- Real-time character prediction using the custom EMNIST-trained model.
-- Displays the top 3 predicted classes with confidence percentages.
+### A whole word
+- Write a word on a wide canvas, or upload a photo of one, and read it back as text.
+- Letters may be made of several strokes (H, K, E) and may lightly touch each other.
+- Decides between letters and digits, and between capitals and small letters, for the word as a whole.
+- Shows how the word was cut, and how sure the model is of every letter.
 
-### Write a Word
-- Write a complete handwritten word on a large, interactive canvas.
-- Automatic, robust character segmentation that isolates characters from left to right.
-- Per-character classification using the existing character model.
-- Full word reconstruction based on individual character predictions.
+### One letter
+- Draw a letter or a digit anywhere on the canvas, at any size, or upload a photo of one.
+- Shows the best answer and the next two guesses with their probabilities.
 
-*Note: The current application performs word-level recognition through character segmentation and classification. It does not perform full-page OCR or arbitrary sentence-level transcription.*
+*Words must be written in separate letters. Joined-up (cursive) writing and full pages are not supported.*
 
-## System Architecture
+## How a word is read
 
 ```text
-User Input (Draw / Upload)
-        ↓
-   Streamlit UI
-        ↓
-Image / Canvas Preprocessing
-        ↓
-Character Segmentation (for "Write a Word")
-        ↓
-EMNIST Character Classifier
-        ↓
- Character Predictions
-        ↓
-Word Reconstruction (for "Write a Word")
-        ↓
-   Recognized Word
+Canvas or photo
+      ↓
+Ink mask
+      ↓
+Cut into more pieces than there are letters   (connected ink, plus the thin places of wide shapes)
+      ↓
+Try every run of 1 to 5 neighbouring pieces as one letter
+      ↓
+CharNet with a 48th answer: "this is not a letter"
+      ↓
+The best covering of the whole word wins   (dynamic programming)
+      ↓
+Letters or digits, capitals or small letters: decided once for the word
 ```
 
-## How the Application Works
+Cutting first and classifying later fails on handwriting: an M looks like two letters, and the bars of
+an H look like three. Here the classifier itself chooses the cuts. For that it must know what a wrong
+cut looks like, so `src/train_words.py` fine-tunes CharNet on words built from EMNIST training letters
+and teaches it the extra class.
 
-### Single Character Pipeline
-1. **Canvas / Input:** User draws or uploads an image of a single character.
-2. **Preprocessing:** The image is converted to grayscale, resized to 28x28, and normalized.
-3. **EMNIST Classifier:** The preprocessed image is passed directly to the trained CNN.
-4. **Character Prediction:** The application displays the predicted character and confidence scores.
+## Results
 
-### Write a Word Pipeline
-1. **Full handwritten word on canvas:** User writes a word on a wide canvas.
-2. **Preprocessing:** The canvas image is converted to a binary image.
-3. **Character Segmentation:** The system identifies contours, groups strokes belonging to the same character, and splits closely touching characters.
-4. **Individual character crops:** Bounding boxes are extracted and ordered from left to right.
-5. **EMNIST Classifier:** Each character crop is preprocessed (padded, resized to 28x28) and passed to the model as a batch.
-6. **Left-to-right reconstruction:** Individual character predictions are collected.
-7. **Final Word:** The application displays the reconstructed word and a visual segmentation preview.
+| | Before | Now |
+| --- | ---: | ---: |
+| One letter, drawn at any size and place | 52.2% | **89.0%** |
+| Whole word right, letters spaced | 41.8% | **79.0%** |
+| Whole word right, letters close together | 33.0% | **76.0%** |
+| Whole word right, letters touching | 5.0% | **53.2%** |
+
+Test words are built from real EMNIST **test** letters, which neither model has seen, each letter by a
+different random writer. A word only counts when every letter is right (capitals and small letters count
+as equal).
+
+On the full EMNIST Balanced test set (18,800 letters and digits, 47 classes) the model in the app is right on 89.4%.
 
 ## Machine Learning Approach
 - **Dataset:** EMNIST Balanced dataset (47 classes: digits, uppercase, and lowercase letters).
@@ -62,33 +62,14 @@ Word Reconstruction (for "Write a Word")
 - **Output:** Probability distribution over 47 character classes.
 - **Training:** The model is trained to minimize categorical cross-entropy loss, utilizing Batch Normalization, Dropout, and Global Average Pooling to prevent overfitting.
 
-## Character Segmentation
-The segmentation strategy isolates individual characters from a continuously written word:
-- **Foreground extraction:** The canvas drawing is thresholded into a binary image.
-- **Contour analysis:** `cv2.findContours` is used to detect connected components.
-- **Component grouping:** Disconnected strokes that belong to a single character (e.g., the dot of an 'i', or broken strokes) are conservatively grouped using bounding-box overlap heuristics.
-- **Touching-character splitting:** Suspiciously wide components (like touching characters) are analyzed via a smoothed vertical projection profile. The algorithm finds topographic valleys flanked by peaks and splits the merged characters precisely.
-- **Robustness:** Handles multi-stroke characters (e.g., 'A', 'H', 'O') safely without over-splitting, utilizing transition counts and aspect ratio validation.
-- **Ordering:** Final bounding boxes are sorted left-to-right.
-
-## Write a Word Pipeline Example
-
-Example of how the application reconstructs a word:
-**APPLE**
-→ `[A] | [P] | [P] | [L] | [E]` (Character crops isolated via segmentation)
-→ Character Classifier (Predicts each crop individually)
-→ **APPLE** (Reconstructed word)
-
-*Other validated application behaviors include correctly segmenting words like `A`, `AI`, and `HELLO`.*
-
 ## Project Structure
 - `app.py`: The Streamlit web application.
-- `src/`: Core Python modules for ML logic (`model.py`, `data_loader.py`, `preprocessing.py`, `inference.py`, etc.).
+- `src/`: Core Python modules for ML logic (`model.py`, `data_loader.py`, `preprocessing.py`, etc.). `reader.py` reads letters and words; `train_words.py` trains the model it uses.
 - `notebooks/`: Jupyter notebooks used for data exploration and model training (e.g., `01_pipeline.ipynb`).
 - `models/`: Directory storing the saved, compiled `.keras` models.
 - `tests/`: Pytest unit tests validating the data pipelines and model architecture.
 
-*Note: The repository also contains an earlier experiment (`02_iam_crnn.ipynb` and `models/iam_crnn_best.keras`) for word-level CRNN/CTC recognition using the IAM dataset. This is a separate historical experiment and does not power the current Streamlit "Write a Word" application.*
+*Note: The repository also contains an earlier experiment (`02_iam_crnn.ipynb` and `models/iam_crnn_best.keras`) for word-level CRNN/CTC recognition using the IAM dataset. This is a separate historical experiment and does not power the current Streamlit application.*
 
 ## Installation
 

@@ -31,3 +31,6 @@ PATIENCE = 5
 
 # Model path
 BEST_MODEL_PATH = os.path.join(MODELS_DIR, 'charnet_best.keras')
+
+# The same network with a 48th class, "not a letter" (see train_words.py)
+WORD_MODEL_PATH = os.path.join(MODELS_DIR, 'charnet_word.keras')
