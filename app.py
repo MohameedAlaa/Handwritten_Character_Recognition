@@ -8,7 +8,7 @@ from streamlit_drawable_canvas import st_canvas
 from src.config import WORD_MODEL_PATH
 from src.reader import CLASSES, ink_from_photo, read_letter, read_word
 
-st.set_page_config(page_title="Handwriting Recognition", page_icon="✍️", layout="wide")
+st.set_page_config(page_title="Handwriting Recognition", page_icon=":material/draw:", layout="wide")
 
 
 @st.cache_resource
@@ -75,7 +75,7 @@ def word_mode(model):
         st.image(preview)
 
 
-st.title("Handwriting Recognition ✍️")
+st.title("Handwriting Recognition")
 model = load_model()
 word_tab, letter_tab = st.tabs(["A whole word", "One letter"])
 with word_tab:
