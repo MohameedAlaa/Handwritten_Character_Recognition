@@ -1,7 +1,10 @@
+<a href="https://handwritten-recognition.streamlit.app/"><img src="docs/banner.svg" alt="The word HOME is written by hand, stroke by stroke, and the network answers HOME" width="100%"></a>
+
 # Handwritten Character & Word Recognition
 
-## Project Overview
-This project is an end-to-end Machine Learning pipeline and web application for recognizing handwritten characters and words. The core ML objective is to accurately classify individual handwritten characters using a Convolutional Neural Network (CNN) trained on the EMNIST Balanced dataset. The application is deployed via Streamlit, providing an interactive and user-friendly interface to test the model.
+Write a letter or a whole word by hand, or upload a photo of one, and a convolutional network reads it back. I trained it on EMNIST, and it also chooses where to cut a word into letters.
+
+**[Open the app](https://handwritten-recognition.streamlit.app/)** · **[Try it on my portfolio](https://mohamedrefaee.vercel.app/#work)**, where it runs inside the browser
 
 ## Key Features
 
