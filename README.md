@@ -1,4 +1,4 @@
-<a href="https://handwritten-recognition.streamlit.app/"><img src="docs/banner.svg" alt="The word HOME is written by hand, stroke by stroke, and the network answers HOME" width="100%"></a>
+<a href="https://handwritten-recognition.streamlit.app/"><img src="docs/banner.svg" alt="The word HOME is written by hand, cut into letters, and marked right by the network" width="100%"></a>
 
 # Handwritten Character & Word Recognition
 
